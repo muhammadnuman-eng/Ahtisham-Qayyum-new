@@ -55,14 +55,24 @@ const Skills = () => {
                 <div className="skills-icons-grid stagger-children">
             {skills.slice(0, 7).map((skill, index) => (
               <div key={index} className="skill-circle">
-                <img src={skill.icon} alt={skill.name} title={skill.name} />
+                <img 
+                  src={skill.icon} 
+                  alt={skill.name} 
+                  title={skill.name}
+                  className={skill.name === 'Adobe XD' || skill.name === 'Adobe Illustrator' || skill.name === 'Express' ? 'white-icon' : ''}
+                />
               </div>
             ))}
           </div>
           <div className="skills-icons-grid second-row">
             {skills.slice(7).map((skill, index) => (
               <div key={index} className="skill-circle">
-                <img src={skill.icon} alt={skill.name} title={skill.name} />
+                <img 
+                  src={skill.icon} 
+                  alt={skill.name} 
+                  title={skill.name}
+                  className={skill.name === 'Adobe XD' || skill.name === 'Adobe Illustrator' || skill.name === 'Express' ? 'white-icon' : ''}
+                />
               </div>
             ))}
           </div>
@@ -95,15 +105,15 @@ const Skills = () => {
           <div className="orbit-icon icon-2-1"><img src={skills[4].icon} alt={skills[4].name} title={skills[4].name} /></div>
           <div className="orbit-icon icon-2-2"><img src={skills[5].icon} alt={skills[5].name} title={skills[5].name} /></div>
           <div className="orbit-icon icon-2-3"><img src={skills[6].icon} alt={skills[6].name} title={skills[6].name} /></div>
-          <div className="orbit-icon icon-2-4"><img src={skills[7].icon} alt={skills[7].name} title={skills[7].name} /></div>
+          <div className="orbit-icon icon-2-4"><img src={skills[7].icon} alt={skills[7].name} title={skills[7].name} className={skills[7].name === 'Adobe XD' || skills[7].name === 'Adobe Illustrator' ? 'white-icon' : ''} /></div>
         </div>
         
         {/* Ring 3 (Outer) - 5 icons */}
         <div className="orbit-ring ring-3">
           <div className="orbit-icon icon-3-1"><img src={skills[8].icon} alt={skills[8].name} title={skills[8].name} /></div>
           <div className="orbit-icon icon-3-2"><img src={skills[9].icon} alt={skills[9].name} title={skills[9].name} /></div>
-          <div className="orbit-icon icon-3-3"><img src={skills[10].icon} alt={skills[10].name} title={skills[10].name} /></div>
-          <div className="orbit-icon icon-3-4"><img src={skills[11].icon} alt={skills[11].name} title={skills[11].name} /></div>
+          <div className="orbit-icon icon-3-3"><img src={skills[10].icon} alt={skills[10].name} title={skills[10].name} className={skills[10].name === 'Adobe XD' || skills[10].name === 'Adobe Illustrator' ? 'white-icon' : ''} /></div>
+          <div className="orbit-icon icon-3-4"><img src={skills[11].icon} alt={skills[11].name} title={skills[11].name} className={skills[11].name === 'Adobe XD' || skills[11].name === 'Adobe Illustrator' || skills[11].name === 'Express' ? 'white-icon' : ''} /></div>
           <div className="orbit-icon icon-3-5"><img src={skills[12].icon} alt={skills[12].name} title={skills[12].name} /></div>
         </div>
       </div>

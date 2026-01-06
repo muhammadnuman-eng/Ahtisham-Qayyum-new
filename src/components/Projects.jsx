@@ -238,6 +238,11 @@ const Projects = ({ isFullPage = false }) => {
                     decoding="async"
                   />
                   <div className="img-overlay"></div>
+                  {(project.title === 'LEGAL MOMO' || project.title === 'Samsungnac' || project.title === 'Shawarma Store') && (
+                    <div className="coming-soon-overlay">
+                      <span className="coming-soon-text">Coming Soon</span>
+                    </div>
+                  )}
                 </a>
               </div>
             </div>
