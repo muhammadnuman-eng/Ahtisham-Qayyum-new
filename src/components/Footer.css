@@ -1,0 +1,28 @@
+.footer {
+  padding: 2rem;
+  border-top: 1px solid rgba(99, 102, 241, 0.2);
+  background: var(--dark-bg);
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-name {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600;
+}
+
+.footer-year {
+  font-size: 0.9rem;
+}
+

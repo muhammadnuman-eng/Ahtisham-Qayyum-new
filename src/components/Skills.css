@@ -1,0 +1,612 @@
+.skills {
+  padding: clamp(80px, 12vh, 100px) clamp(1rem, 4vw, 2rem) clamp(20px, 5vh, 30px);
+  background: #10051f;
+  text-align: center;
+  display: block;
+  overflow: hidden;
+  width: 100%;
+}
+
+.skills-container {
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.skills-heading {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: clamp(0.8rem, 2vh, 1rem);
+  line-height: 1.3;
+}
+
+.highlight-text {
+  color: #a855f7;
+  font-weight: 600;
+}
+
+.skills-subheading {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: #cbd5e1;
+  margin-bottom: clamp(3rem, 8vh, 4rem);
+  font-weight: 300;
+}
+
+.skills-grid-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.skills-icons-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(1.5rem, 4vw, 2rem);
+}
+
+/* Stagger animation for skill icons */
+.skills-icons-grid > * {
+  animation: scaleIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation-fill-mode: both;
+}
+
+.skills-icons-grid > *:nth-child(1) { animation-delay: 0.1s; }
+.skills-icons-grid > *:nth-child(2) { animation-delay: 0.15s; }
+.skills-icons-grid > *:nth-child(3) { animation-delay: 0.2s; }
+.skills-icons-grid > *:nth-child(4) { animation-delay: 0.25s; }
+.skills-icons-grid > *:nth-child(5) { animation-delay: 0.3s; }
+.skills-icons-grid > *:nth-child(6) { animation-delay: 0.35s; }
+.skills-icons-grid > *:nth-child(7) { animation-delay: 0.4s; }
+.skills-icons-grid > *:nth-child(8) { animation-delay: 0.45s; }
+.skills-icons-grid > *:nth-child(9) { animation-delay: 0.5s; }
+.skills-icons-grid > *:nth-child(10) { animation-delay: 0.55s; }
+
+.skill-circle {
+  width: clamp(60px, 8vw, 70px);
+  height: clamp(60px, 8vw, 70px);
+  background-color: #1e293b;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  transform: translateZ(0); /* Hardware acceleration */
+}
+
+.skill-circle:hover {
+  transform: translateY(-8px) scale(1.1) rotate(5deg);
+  box-shadow: 0 15px 30px rgba(168, 85, 247, 0.3);
+  border-color: #a855f7;
+  background: linear-gradient(135deg, #1e293b, #2d3748);
+}
+
+.skill-circle img {
+  width: 50%;
+  height: 50%;
+  object-fit: contain;
+  transition: all 0.3s ease;
+}
+
+.skill-circle:hover img {
+  filter: none;
+  transform: scale(1.1);
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+  .skills-icons-grid {
+    gap: clamp(1.2rem, 3vw, 1.5rem);
+  }
+
+  .skill-circle {
+    width: clamp(55px, 6vw, 60px);
+    height: clamp(55px, 6vw, 60px);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .skills {
+    padding: clamp(60px, 10vh, 80px) clamp(0.75rem, 3vw, 1rem) clamp(15px, 4vh, 20px);
+  }
+
+  .skills-heading {
+    font-size: clamp(1.6rem, 4.5vw, 1.8rem);
+  }
+
+  .skills-subheading {
+    font-size: clamp(0.9rem, 2.2vw, 1rem);
+    margin-bottom: clamp(2.5rem, 6vh, 3rem);
+  }
+
+  .skill-circle {
+    width: clamp(45px, 10vw, 50px);
+    height: clamp(45px, 10vw, 50px);
+  }
+
+  .skills-icons-grid {
+    gap: clamp(0.8rem, 3vw, 1rem);
+  }
+
+  .skills-grid-wrapper {
+    gap: clamp(1.5rem, 4vh, 2rem);
+  }
+}
+
+/* Orbit Animation Styles */
+.orbit-system {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  height: 600px;
+  margin: 0rem auto 0;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  overflow: visible;
+}
+
+.orbit-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  width: 100%;
+  max-width: 500px;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.center-image-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  max-width: 350px;
+  aspect-ratio: 1/1;
+  z-index: 1;
+  /* Behind logo but part of center stack */
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.center-ellipse-spin {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.8;
+  /* Animation removed as requested: background image should be still */
+}
+
+.center-circle {
+  width: 100px;
+  height: 100px;
+  /* Requested linear gradient top to bottom */
+  background: linear-gradient(to bottom, #301080, #7840AD);
+  border-radius: 50%;
+  border: 1px solid rgba(168, 85, 247, 0.5);
+  /* Purple border */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 5;
+  /* Above the ellipse */
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+  /* Inner glow */
+  animation: rotateLogo 10s infinite linear;
+  /* Rotate the container */
+}
+
+.central-logo-static {
+  width: 60px;
+  /* Adjusted to fit inside circle */
+  height: auto;
+  position: relative;
+  z-index: 6;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+  animation: counterRotate 10s infinite linear;
+  /* Counter-rotate to stay upright */
+}
+
+@keyframes rotateLogo {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Connecting Lines */
+.connecting-lines-container {
+  position: absolute;
+  top: 330px;
+  /* Aligned to start right under the second row icons */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  max-width: 100vw;
+  /* Ensure it doesn't overflow screen */
+  height: 290px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (max-width: 950px) {
+  .connecting-lines-container {
+    position: absolute;
+    top: 300px;
+    /* Aligned to start right under the second row icons */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 200px;
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+@media (max-width:426px) {
+  .connecting-lines-container {
+    position: absolute;
+    top: 550px;
+    /* Aligned to start right under the second row icons */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 200px;
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+@media (max-width:321px) {
+  .connecting-lines-container {
+    position: absolute;
+    top: 660px;
+    /* Aligned to start right under the second row icons */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 200px;
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+.connecting-lines {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.connector-line {
+  fill: none;
+  stroke: rgba(168, 85, 247, 0.3);
+  stroke-width: 1;
+}
+
+/* Removed duplicate .orbit-system definition - using the one above */
+
+.orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  z-index: 2;
+}
+
+.ring-1 {
+  width: 400px;
+  height: 400px;
+  margin-left: -200px;
+  margin-top: -200px;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  animation: rotateRing1 12s infinite linear;
+}
+
+.ring-2 {
+  width: 600px;
+  height: 600px;
+  margin-left: -300px;
+  margin-top: -300px;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  animation: rotateRing2 18s infinite linear reverse;
+}
+
+.ring-3 {
+  width: 800px;
+  height: 800px;
+  margin-left: -400px;
+  margin-top: -400px;
+  border: 1px solid rgba(168, 85, 247, 0.15);
+  animation: rotateRing3 25s infinite linear;
+}
+
+.orbit-icon {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background: #1e293b;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.orbit-icon:hover {
+  transform: scale(1.2) !important;
+  background: linear-gradient(135deg, #1e293b, #2d3748);
+  border-color: #a855f7;
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+  z-index: 10;
+}
+
+.orbit-icon img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+  filter: brightness(1.1);
+  transition: all 0.3s ease;
+}
+
+.orbit-icon:hover img {
+  filter: brightness(1.3);
+  transform: scale(1.1);
+}
+
+/* Connecting Lines for Orbit System */
+.orbit-connecting-lines {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.orbit-line {
+  stroke: rgba(168, 85, 247, 0.2);
+  stroke-width: 1;
+  stroke-dasharray: 3, 3;
+  animation: orbitLinePulse 3s ease-in-out infinite;
+}
+
+.line-1 {
+  animation-delay: 0s;
+}
+
+.line-2 {
+  animation-delay: 1s;
+}
+
+.line-3 {
+  animation-delay: 2s;
+}
+
+@keyframes orbitLinePulse {
+  0%, 100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Ring 1 Icons (4 icons at 0°, 90°, 180°, 270°) - radius 200px */
+.icon-1-1 {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: counterRotate 12s infinite linear;
+}
+
+.icon-1-2 {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translate(50%, -50%);
+  animation: counterRotate 12s infinite linear;
+}
+
+.icon-1-3 {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  animation: counterRotate 12s infinite linear;
+}
+
+.icon-1-4 {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate(-50%, -50%);
+  animation: counterRotate 12s infinite linear;
+}
+
+/* Ring 2 Icons (4 icons at 45°, 135°, 225°, 315°) - radius 300px */
+.icon-2-1 {
+  position: absolute;
+  top: 14.64%;
+  right: 14.64%;
+  transform: translate(50%, -50%);
+  animation: counterRotate 18s infinite linear reverse;
+}
+
+.icon-2-2 {
+  position: absolute;
+  bottom: 14.64%;
+  right: 14.64%;
+  transform: translate(50%, 50%);
+  animation: counterRotate 18s infinite linear reverse;
+}
+
+.icon-2-3 {
+  position: absolute;
+  bottom: 14.64%;
+  left: 14.64%;
+  transform: translate(-50%, 50%);
+  animation: counterRotate 18s infinite linear reverse;
+}
+
+.icon-2-4 {
+  position: absolute;
+  top: 14.64%;
+  left: 14.64%;
+  transform: translate(-50%, -50%);
+  animation: counterRotate 18s infinite linear reverse;
+}
+
+/* Ring 3 Icons (5 icons at 0°, 72°, 144°, 216°, 288°) - radius 400px */
+.icon-3-1 {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: counterRotate 25s infinite linear;
+}
+
+.icon-3-2 {
+  position: absolute;
+  top: 9.51%;
+  right: 19.02%;
+  transform: translate(50%, -50%);
+  animation: counterRotate 25s infinite linear;
+}
+
+.icon-3-3 {
+  position: absolute;
+  bottom: 30.9%;
+  right: 0;
+  transform: translate(50%, 50%);
+  animation: counterRotate 25s infinite linear;
+}
+
+.icon-3-4 {
+  position: absolute;
+  bottom: 30.9%;
+  left: 0;
+  transform: translate(-50%, 50%);
+  animation: counterRotate 25s infinite linear;
+}
+
+.icon-3-5 {
+  position: absolute;
+  top: 9.51%;
+  left: 19.02%;
+  transform: translate(-50%, -50%);
+  animation: counterRotate 25s infinite linear;
+}
+
+@keyframes rotateRing1 {
+  from {
+    transform: rotateX(70deg) rotateZ(0deg);
+  }
+
+  to {
+    transform: rotateX(70deg) rotateZ(360deg);
+  }
+}
+
+@keyframes rotateRing2 {
+  from {
+    transform: rotateX(70deg) rotateZ(0deg);
+  }
+
+  to {
+    transform: rotateX(70deg) rotateZ(360deg);
+  }
+}
+
+@keyframes rotateRing3 {
+  from {
+    transform: rotateX(70deg) rotateZ(0deg);
+  }
+
+  to {
+    transform: rotateX(70deg) rotateZ(360deg);
+  }
+}
+
+@keyframes counterRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+
+/* Large Tablet */
+@media (max-width: 1200px) {
+  .orbit-system {
+    transform: scale(0.9);
+  }
+}
+
+/* Tablet */
+@media (max-width: 950px) {
+  .orbit-system {
+    transform: scale(0.75);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .orbit-system {
+    width: 100%;
+    height: clamp(250px, 35vh, 300px);
+    transform: scale(0.55);
+    margin-top: clamp(2rem, 4vh, 4rem);
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 576px) {
+  .orbit-system {
+    height: clamp(200px, 30vh, 250px);
+    transform: scale(0.45);
+    margin-top: clamp(1.5rem, 3vh, 2rem);
+  }
+}
+
+@media (max-width: 426px) {
+  .orbit-system {
+    transform: scale(0.4);
+    margin-top: clamp(1rem, 2vh, 1.5rem);
+  }
+}
+
+@media (max-width: 321px) {
+  .orbit-system {
+    transform: scale(0.35);
+  }
+}

@@ -1,0 +1,427 @@
+/* Hero.css */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* Changed to column to stack main container and separate engineer block */
+  align-items: center;
+  justify-content: center;
+  padding: clamp(120px, 20vh, 140px) clamp(1rem, 4vw, 2rem) clamp(4rem, 10vh, 6rem);
+  position: relative;
+  overflow: visible;
+}
+
+.hero-container {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rem;
+  margin-bottom: 4rem;
+  /* Add spacing below the main section before the engineer block */
+}
+
+/* --- Left: Avatar --- */
+.hero-visual {
+  flex: 0 0 auto;
+  position: relative;
+  padding-top: 0;
+}
+
+.avatar-wrapper {
+  position: relative;
+  width: clamp(250px, 35vw, 320px);
+  height: clamp(250px, 35vw, 320px);
+  max-width: 400px;
+  max-height: 400px;
+}
+
+.glow-effect {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 140%;
+  height: 140%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.5) 0%, rgba(26, 11, 46, 0) 70%);
+  filter: blur(60px);
+  z-index: 0;
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+.hero-img {
+  width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 30px rgba(0, 0, 0, 0.5));
+  /* Performance optimization */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  max-width: 100%;
+}
+
+/* --- Right: Content Column --- */
+.hero-content-col {
+  flex: 1;
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  /* Removed gap and engineer block from here */
+}
+
+/* Container 1: Judges a Book */
+.content-block-judges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+}
+
+/* Hello Note - Right Column Style */
+.hello-note-right {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6rem;
+  position: relative;
+
+}
+
+.arrow-stickiture {
+  width: 150px;
+  height: auto;
+  /* transform: rotate(10deg) scaleX(-1); */
+  filter: brightness(0) invert(1);
+  opacity: 0.8;
+  margin-bottom: -20px;
+  position: absolute;
+  left: -150px;
+  top: -20px;
+}
+
+.note-text-right {
+  font-family: 'Preahvihear', sans-serif;
+  font-size: 1.1rem;
+  color: #fff;
+  white-space: normal;
+  letter-spacing: 0.5px;
+}
+
+.highlight-purple {
+  color: #a78bfa;
+}
+
+
+.role-label-top {
+  font-family: 'Preahvihear', sans-serif;
+  font-size: 1.1rem;
+  color: #e2e8f0;
+  margin-bottom: 0.2rem;
+}
+
+.hero-headline {
+  font-family: 'Preahvihear', sans-serif;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 400;
+  line-height: clamp(3.5rem, 10vw, 6rem);
+  color: #fff;
+  margin: 0;
+  animation: textGlow 3s ease-in-out infinite;
+}
+
+.circle-highlight {
+  position: relative;
+  color: #a78bfa;
+  display: inline-block;
+  padding: 0 10px;
+  z-index: 1;
+}
+
+.circle-highlight::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  width: 110%;
+  height: 110%;
+  border: 2px solid #ffffff;
+  border-radius: 100%;
+  z-index: -1;
+}
+
+.white-dots {
+  color: #fff;
+}
+
+.hero-subline {
+  font-family: 'Preahvihear', sans-serif;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  opacity: 0.8;
+}
+
+/* --- Container 2: Software Engineer (Independent) --- */
+.content-block-engineer-container {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: flex-start;
+  /* Align left to match flow, or center? Reference image 4 seemingly has it left-aligned below everything or distinct. Keeping left aligned to container */
+  padding-left: 2rem;
+  /* Add padding to match general container alignment if needed, or rely on max-width */
+}
+
+.content-block-engineer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 800px;
+  /* Limit width for readability */
+}
+
+.engineer-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 1rem;
+}
+
+@keyframes typing {
+  0% {
+    width: 0;
+  }
+
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes blink-caret {
+  from,
+  to {
+    border-color: transparent;
+  }
+
+  50% {
+    border-color: #fff;
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(168, 133, 247, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(168, 133, 247, 0.8), 0 0 60px rgba(168, 133, 247, 0.4);
+  }
+}
+
+@keyframes textGlow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(168, 133, 247, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(168, 133, 247, 0.6), 0 0 30px rgba(168, 133, 247, 0.4);
+  }
+}
+
+.profession-title {
+  font-family: 'Preahvihear', sans-serif;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  color: #fff;
+  margin: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  display: inline-block;
+  border-right: 4px solid #fff;
+  /* The "straight line" cursor */
+  width: 0;
+  animation:
+    typing 3s steps(30, end) infinite alternate,
+    blink-caret .75s step-end infinite;
+  padding-right: 5px;
+  /* Slight gaps for cursor */
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: clamp(80px, 12vh, 100px) clamp(0.5rem, 3vw, 0.75rem) clamp(2rem, 6vh, 3rem);
+  }
+
+  .avatar-wrapper {
+    width: clamp(180px, 45vw, 200px);
+    height: clamp(180px, 45vw, 200px);
+  }
+
+  .hero-headline {
+    font-size: clamp(1.8rem, 6vw, 2rem);
+    line-height: clamp(2.5rem, 7vw, 3rem);
+  }
+
+  .profession-title {
+    white-space: normal;
+    width: auto;
+    border-right: none;
+    animation: none;
+    font-size: clamp(1.4rem, 4.5vw, 1.8rem);
+  }
+
+  .role-label-top,
+  .current-role,
+  .bio-desc,
+  .note-text-right {
+    font-size: clamp(0.8rem, 2.2vw, 0.85rem);
+  }
+}
+
+.current-role {
+  font-family: 'Preahvihear', sans-serif;
+  font-size: 1.2rem;
+  color: #cbd5e1;
+  margin-bottom: 1.5rem;
+}
+
+.fb-blue {
+  color: #3b82f6;
+  font-weight: bold;
+}
+
+.bio-desc {
+  font-family: 'Preahvihear', sans-serif;
+  font-size: 1.1rem;
+  color: #94a3b8;
+  line-height: 1.6;
+  max-width: 800px;
+}
+
+/* Large Tablet */
+@media (max-width: 1200px) {
+  .hero-container {
+    gap: clamp(3rem, 8vw, 6rem);
+  }
+
+  .hero-headline {
+    font-size: clamp(3.5rem, 7vw, 4.5rem);
+    line-height: clamp(5rem, 10vw, 7rem);
+  }
+
+  .profession-title {
+    font-size: clamp(2.5rem, 4.5vw, 3rem);
+  }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .hero-container {
+    align-items: center;
+    text-align: center;
+    gap: clamp(2rem, 6vw, 3rem);
+  }
+
+  .hello-note-right {
+    left: 0;
+    margin-bottom: clamp(1.5rem, 4vw, 2rem);
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+
+  .arrow-stickiture {
+    margin-bottom: 5px;
+  }
+
+  .hero-content-col {
+    align-items: start;
+    gap: clamp(2rem, 6vw, 3rem);
+  }
+
+  .content-block-engineer-container {
+    justify-content: center;
+    padding-left: 0;
+    text-align: center;
+  }
+
+  .content-block-engineer {
+    align-items: center;
+  }
+
+  .engineer-header {
+    justify-content: center;
+  }
+
+  .hero-headline {
+    font-size: clamp(2.8rem, 6vw, 3.5rem);
+    line-height: clamp(4rem, 8vw, 5rem);
+  }
+
+  .profession-title {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero {
+    padding: clamp(100px, 15vh, 120px) clamp(0.75rem, 4vw, 1rem) clamp(3rem, 8vh, 4rem);
+  }
+
+  .hero-container {
+    display: block;
+    gap: clamp(1.5rem, 4vw, 2rem);
+  }
+
+  .content-block-judges {
+    justify-content: center;
+    width: 100%;
+    align-items: center;
+  }
+
+  .hero-visual {
+    display: flex;
+    justify-content: center !important;
+    margin-bottom: clamp(1rem, 3vw, 1.5rem);
+  }
+
+  .avatar-wrapper {
+    width: clamp(200px, 50vw, 280px);
+    height: clamp(200px, 50vw, 280px);
+  }
+
+  .arrow-stickiture {
+    display: none;
+  }
+
+  /* Typography Scaling for Mobile */
+  .hero-headline {
+    font-size: clamp(2rem, 7vw, 2.8rem);
+    line-height: clamp(3rem, 8vw, 4rem);
+  }
+
+  .profession-title {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+  }
+
+  .blinking-bar {
+    font-size: clamp(1.2rem, 4vw, 1.5rem);
+  }
+
+  .role-label-top,
+  .current-role,
+  .bio-desc,
+  .note-text-right {
+    font-size: clamp(0.85rem, 2.5vw, 0.9rem);
+  }
+
+  .circle-highlight::after {
+    width: 105%;
+    height: 105%;
+  }
+
+  .hello-note-right {
+    margin-bottom: clamp(1rem, 3vw, 1.5rem);
+  }
+}

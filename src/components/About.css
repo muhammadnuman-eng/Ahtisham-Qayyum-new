@@ -1,0 +1,47 @@
+.about {
+  padding: 100px 0;
+  background: var(--dark-bg);
+}
+
+.about-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.about-text {
+  margin-bottom: 3rem;
+}
+
+.about-text p {
+  font-size: clamp(1rem, 2.5vw, 1.1rem);
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: clamp(1.2rem, 3vh, 1.5rem);
+  text-align: justify;
+}
+
+.about-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.resume-btn {
+  display: flex;
+  align-items: center;
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .about-text p {
+    font-size: clamp(0.95rem, 2.2vw, 1rem);
+    text-align: left;
+    /* Justify can look weird on very small screens */
+  }
+
+  .resume-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
