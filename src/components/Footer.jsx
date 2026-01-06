@@ -8,7 +8,7 @@ const Footer = () => {
       <div className="container">
         <div className="footer-content">
           <p>
-            Designed & Built by <span className="footer-name">Ahtesham</span>
+            Designed & Built by <span className="footer-name">Ahtisham</span>
           </p>
           <p className="footer-year">© {currentYear} All rights reserved.</p>
         </div>

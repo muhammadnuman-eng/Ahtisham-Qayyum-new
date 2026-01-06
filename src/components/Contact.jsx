@@ -9,6 +9,7 @@ const Contact = () => {
     message: ''
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [result, setResult] = useState('')
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -39,13 +40,31 @@ const Contact = () => {
   const handleSubmit = async (e) => {
     e.preventDefault()
     setIsSubmitting(true)
+    setResult('Sending....')
 
-    // Simulate form submission
-    setTimeout(() => {
-      alert('Thank you for your message! I will get back to you soon.')
-      setFormData({ name: '', email: '', message: '' })
+    const formDataToSend = new FormData(e.target)
+    formDataToSend.append("access_key", "f976da63-cece-4970-8bf4-4edfadeec24b")
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formDataToSend
+      })
+
+      const data = await response.json()
+      
+      if (data.success) {
+        setResult("Form Submitted Successfully")
+        setFormData({ name: '', email: '', message: '' })
+        e.target.reset()
+      } else {
+        setResult("Error submitting form. Please try again.")
+      }
+    } catch (error) {
+      setResult("Error submitting form. Please try again.")
+    } finally {
       setIsSubmitting(false)
-    }, 1000)
+    }
   }
 
   const socialLinks = [
@@ -167,6 +186,16 @@ const Contact = () => {
             >
               {isSubmitting ? 'Sending...' : 'Send Message'}
             </button>
+            {result && (
+              <span style={{ 
+                color: result.includes('Successfully') ? '#10b981' : '#ef4444',
+                marginTop: '0.5rem',
+                display: 'block',
+                fontSize: '0.9rem'
+              }}>
+                {result}
+              </span>
+            )}
           </form>
         </div>
       </div>

@@ -15,7 +15,7 @@ const experiences = [
         id: 1,
         title: 'Full Stack Developer',
         company: 'Micro Data Tech Solutions',
-        date: 'Apr 2023 - Present',
+        date: 'Jan 2024 - Present',
         desc: 'Developed and maintained full-stack web applications using MERN stack (MongoDB, Express.js, React.js, Node.js) for dynamic, scalable solutions. Built robust backend services and APIs using PHP (Laravel) and integrated them with modern front-end frameworks like Vue.js and React.',
         accent: 'purple'
     },
@@ -23,7 +23,7 @@ const experiences = [
         id: 2,
         title: 'Senior Full Stack Developer',
         company: 'Exact Solutions Inc',
-        date: 'May 2021 – April 2023',
+        date: 'Jan 2020 – Dec 2022',
         desc: 'Designed and developed scalable applications using the MEAN stack (MongoDB, Express.js, Angular, Node.js) with clean and modular architecture. Delivered full-cycle solutions, including database design in MongoDB/PostgreSQL and backend development using Node.js.',
         accent: 'pink'
     },
@@ -31,7 +31,7 @@ const experiences = [
         id: 3,
         title: 'Web Developer',
         company: 'Ghost Digital & Data',
-        date: 'May 2018 – April 2021',
+        date: 'March 2018 – Dec 2020',
         desc: 'Developed responsive web applications using Angular and PHP (Laravel) with clean UI design powered by Tailwind CSS and Bootstrap, ensuring mobile-first compatibility. Designed and managed MongoDB, MySQL, and PostgreSQL databases.',
         accent: 'blue'
     },
@@ -39,7 +39,7 @@ const experiences = [
         id: 4,
         title: 'Full Stack Web Developer',
         company: 'Trigonsoft',
-        date: 'Feb 2017 – June 2018',
+        date: 'Jan 2016 – Feb 2018',
         desc: 'Developed dynamic full-stack web applications using the MERN stack with additional modules in PHP and Laravel for enhanced backend control. Integrated RESTful APIs with MySQL and MongoDB, deploying cloud-based solutions on AWS.',
         accent: 'indigo'
     }

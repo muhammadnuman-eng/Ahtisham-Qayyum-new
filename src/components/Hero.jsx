@@ -35,11 +35,11 @@ const Hero = () => {
             <div className="hello-note-right">
               <img src={arrowImage} alt="Arrow" className="arrow-stickiture" />
               <div className="note-text-right">
-                Hello! I Am <span className="highlight-purple">Ahtesham</span>
+                Hello! I Am <span className="highlight-purple">Ahtisham</span>
               </div>
             </div>
 
-            <p className="role-label-top">A Senior Full Stack Developer who</p>
+            <p className="role-label-top">A Team Leader who</p>
             <h1 className="hero-headline">
               Judges a book <br />
               by its <span className="circle-highlight">cover<span className="white-dots">...</span></span>
@@ -57,11 +57,11 @@ const Hero = () => {
       <div className="content-block-engineer-container">
         <div className="content-block-engineer">
           <div className="engineer-header">
-            <h2 className="profession-title">I'm a Software Engineer.</h2>
+            <h2 className="profession-title">I'm a Senior Full Stack Developer.</h2>
           </div>
 
           <p className="current-role">
-            Currently, I'm a Software Engineer at <span className="fb-blue">Facebook</span>,
+            Currently, I'm a Senior Full Stack Developer at <span className="fb-blue">Micro Data Tech Solutions</span>,
           </p>
 
           <p className="bio-desc">
